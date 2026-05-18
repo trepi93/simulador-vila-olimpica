@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulador - 2a Divisió Aleví S12 Grup 15</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-shell">
+      <div class="title-block">
+        <h1>Simulador - 2a Divisió Aleví S12 · Grup 15</h1>
+        <p>Introdueix els resultats de les jornades 29 i 30 i la classificació s'actualitzarà automàticament.</p>
+      </div>
+      <div class="top-actions">
+        <button id="reset-official">Restablir resultats oficials</button>
+        <button id="clear-pending">Esborrar resultats no oficials</button>
+      </div>
+    </div>
+    <p class="top-note hint">
+      Desempat: 1) Enfrontaments directes (punts) · 2) Enfrontaments directes (dif. gols) · 3) Diferència de gols general · 4) Gols a favor · 5) S'apliquen altres criteris
+    </p>
+  </header>
+
+  <main class="layout">
+    <section class="column left-column">
+      <section class="panel fixtures-panel">
+        <h2>Jornades pendents</h2>
+        <div id="fixtures-root"></div>
+      </section>
+    </section>
+
+    <section class="column right-column">
+      <section class="panel standings-panel">
+        <h2>Classificació</h2>
+        <div class="table-wrap">
+          <table id="standings-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Equip</th>
+                <th>PJ</th>
+                <th>PG</th>
+                <th>PE</th>
+                <th>PP</th>
+                <th>GF</th>
+                <th>GC</th>
+                <th>DG</th>
+                <th>Pts</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel tiebreak-panel">
+        <h2>Empats actius</h2>
+        <div id="tiebreak-root"></div>
+      </section>
+
+      <section class="panel probs-panel">
+        <h2>Probabilitats (simulació)</h2>
+        <div class="sim-controls">
+          <label for="sim-count">Simulacions</label>
+          <input id="sim-count" type="number" min="1000" max="100000" step="1000" value="20000" />
+          <button id="run-sim">Recalcular</button>
+        </div>
+        <div class="table-wrap">
+          <table id="prob-table">
+            <thead>
+              <tr>
+                <th>Equip</th>
+                <th>Descens (2 últims)</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="hint">Simulació neutral dels partits pendents aplicant els criteris de desempat vigents.</p>
+      </section>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
